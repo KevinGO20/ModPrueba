@@ -1,0 +1,28 @@
+{
+	auto_https off
+
+	frankenphp {
+		php_ini session.save_path /tmp
+		php_ini session.cookie_secure 1
+	}
+}
+
+:{$PORT:80} {
+	root * /app/public
+
+	@modulo path / /index.php /eveGM.php /Excel/GrupoExcel.php /Excel/NoMatriculadosExcel.php /Excel/ReporteGeneralExcel.php
+	handle @modulo {
+		php_server {
+			file_server off
+		}
+	}
+
+	@recursos path /Scripts/ce.js /Views/styles.css
+	handle @recursos {
+		file_server
+	}
+
+	handle {
+		respond 404
+	}
+}
